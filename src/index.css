@@ -1,3 +1,4 @@
+
 /* =========================================================
    RESET
 ========================================================= */
@@ -1373,6 +1374,7 @@ footer a:hover {
 
 }
 
+
 /* =========================================================
    UPDATED PROJECTS SECTION
 ========================================================= */
@@ -1582,6 +1584,7 @@ footer a:hover {
   transform: scale(1.04);
 }
 
+
 /* =========================================================
    MOBILE RESPONSIVE IMPROVEMENTS
 ========================================================= */
@@ -1638,12 +1641,14 @@ footer a:hover {
     letter-spacing: 3px;
   }
 
+  /* HERO HEADING - MOBILE */
+
   .hero h1 {
-    font-size: clamp(52px, 15vw, 88px);
+    font-size: clamp(48px, 13vw, 76px);
     line-height: 0.95;
-    letter-spacing: -4px;
+    letter-spacing: -3px;
     margin-left: -3px;
-    overflow-wrap: anywhere;
+    overflow-wrap: normal;
   }
 
   .hero-description {
@@ -1731,11 +1736,14 @@ footer a:hover {
     gap: 35px;
   }
 
+  /* ABOUT, SKILLS & PROJECTS HEADINGS - MOBILE */
+
   .about-title h2,
   .skills-header h2,
   .projects-header h2 {
-    font-size: clamp(42px, 12vw, 55px);
-    letter-spacing: -3px;
+    font-size: clamp(36px, 10vw, 48px);
+    line-height: 0.98;
+    letter-spacing: -2.5px;
   }
 
   .about-content .large-text {
@@ -1871,8 +1879,9 @@ footer a:hover {
   /* CONTACT */
 
   .contact-title h2 {
-    font-size: clamp(48px, 14vw, 65px);
-    letter-spacing: -4px;
+    font-size: clamp(42px, 11.5vw, 56px);
+    line-height: 0.95;
+    letter-spacing: -3px;
   }
 
   .contact-title > p:last-child {
@@ -1911,12 +1920,15 @@ footer a:hover {
 }
 
 
-/* SMALL MOBILE */
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
 
 @media (max-width: 380px) {
 
   .hero h1 {
-    font-size: 52px;
+    font-size: 46px;
+    line-height: 0.95;
     letter-spacing: -3px;
   }
 
@@ -1939,13 +1951,12 @@ footer a:hover {
     font-size: 20px;
   }
 
-  .project-image {
-    height: 175px;
-  }
-
 }
 
-/* Hide animated spiral on mobile and tablet */
+
+/* =========================================================
+   HIDE ANIMATED SPIRAL ON MOBILE AND TABLET
+========================================================= */
 
 @media (max-width: 900px) {
   .hero-spiral {
@@ -1953,7 +1964,10 @@ footer a:hover {
   }
 }
 
-/* Hide developer code card on mobile */
+
+/* =========================================================
+   HIDE DEVELOPER CODE CARD ON MOBILE
+========================================================= */
 
 @media (max-width: 650px) {
   .hero-developer-card {
