@@ -1980,3 +1980,350 @@ footer a:hover {
     display: none !important;
   }
 }
+
+/* =========================================
+   UPDATED PROJECTS - FOUR PROJECTS
+========================================= */
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px;
+  align-items: stretch;
+}
+
+.project-card,
+.project-card:first-child,
+.project-card:nth-child(3) {
+  grid-column: span 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  width: 100%;
+  border: 1px solid var(--border);
+  background: #080808;
+  overflow: hidden;
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.project-card:hover,
+.project-card:nth-child(3):hover {
+  transform: translateY(-6px);
+  border-color: #666;
+}
+
+.project-card:nth-child(2):hover {
+  border-color: #bd8b60;
+}
+
+/* =========================================
+   PROJECT TOP
+========================================= */
+
+.project-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 20px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: #888;
+}
+
+/* =========================================
+   PROJECT STATUS
+========================================= */
+
+.project-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 9px;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border: 1px solid;
+}
+
+.status-dot {
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+.status-completed {
+  color: #91cba0;
+  background: rgba(100, 190, 120, 0.06);
+  border-color: rgba(100, 190, 120, 0.2);
+}
+
+.status-progress {
+  color: #eab96b;
+  background: rgba(234, 185, 107, 0.06);
+  border-color: rgba(234, 185, 107, 0.25);
+}
+
+.status-progress .status-dot {
+  animation: projectStatusPulse 2s ease-in-out infinite;
+}
+
+@keyframes projectStatusPulse {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 4px rgba(234, 185, 107, 0.5);
+  }
+
+  50% {
+    opacity: 0.45;
+    box-shadow: 0 0 9px rgba(234, 185, 107, 0.25);
+  }
+}
+
+/* =========================================
+   PROJECT IMAGE
+========================================= */
+
+.project-image,
+.project-card:nth-child(3) .project-image {
+  position: relative;
+  width: auto;
+  height: 280px;
+  margin: 0 14px;
+  overflow: hidden;
+  flex-shrink: 0;
+  border-radius: 6px;
+  background: #111;
+}
+
+.project-preview {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.5s ease;
+}
+
+.project-card:hover .project-preview {
+  transform: scale(1.04);
+}
+
+/* =========================================
+   PROJECT PLACEHOLDER
+========================================= */
+
+.project-placeholder {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  text-align: center;
+}
+
+.placeholder-label {
+  color: #888;
+  font-size: 9px;
+  letter-spacing: 3px;
+  margin-bottom: 18px;
+}
+
+.project-placeholder h4 {
+  color: #f5f5f5;
+  font-size: clamp(26px, 4vw, 44px);
+  font-weight: 700;
+  letter-spacing: -2px;
+  line-height: 1.15;
+}
+
+.project-placeholder p {
+  color: #999;
+  font-size: 11px;
+  letter-spacing: 1px;
+  margin-top: 14px;
+}
+
+/* =========================================
+   PROJECT INFORMATION
+========================================= */
+
+.project-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 25px 22px;
+}
+
+.project-info h3 {
+  font-size: 25px;
+  line-height: 1.3;
+  font-weight: 500;
+  letter-spacing: -1px;
+  margin-bottom: 15px;
+  min-height: auto;
+}
+
+.project-info > p {
+  color: #999;
+  font-size: 13px;
+  line-height: 1.8;
+  margin-bottom: 25px;
+  flex: 1;
+}
+
+/* =========================================
+   PROJECT FOOTER
+========================================= */
+
+.project-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.project-bottom > span {
+  color: #999;
+  font-size: 11px;
+  line-height: 1.6;
+  letter-spacing: 0.4px;
+}
+
+.project-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 15px;
+  border: 1px solid #383838;
+  color: #f5f5f5;
+  background: transparent;
+  font-size: 11px;
+  letter-spacing: 0.4px;
+  transition: all 0.3s ease;
+}
+
+.project-link:hover {
+  color: #050505;
+  background: #f5f5f5;
+  border-color: #f5f5f5;
+}
+
+/* =========================================
+   DEMO COMING SOON
+========================================= */
+
+.project-bottom .project-coming-soon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 15px;
+  border: 1px dashed #383838;
+  color: #888;
+  font-size: 11px;
+  letter-spacing: 0.4px;
+  cursor: default;
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+  .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .project-image,
+  .project-card:nth-child(3) .project-image {
+    height: 220px;
+  }
+
+  .project-info {
+    padding: 20px 17px;
+  }
+
+  .project-info h3 {
+    font-size: 22px;
+  }
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 650px) {
+  .projects-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+
+  .project-image,
+  .project-card:nth-child(3) .project-image {
+    width: auto;
+    height: 200px;
+    margin: 0 10px;
+  }
+
+  .project-top {
+    padding: 16px 12px;
+    font-size: 9px;
+  }
+
+  .project-info {
+    padding: 20px 16px;
+  }
+
+  .project-info h3 {
+    font-size: 22px;
+  }
+
+  .project-info > p {
+    font-size: 12px;
+  }
+
+  .project-placeholder h4 {
+    font-size: 30px;
+  }
+
+  .project-placeholder p {
+    font-size: 10px;
+  }
+
+  .project-status {
+    font-size: 8px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .status-progress .status-dot {
+    animation: none;
+  }
+}

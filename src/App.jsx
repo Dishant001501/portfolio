@@ -12,6 +12,7 @@ function App() {
       setScrolled(window.scrollY > 40);
     };
 
+    handleScroll();
     window.addEventListener("scroll", handleScroll);
 
     return () => window.removeEventListener("scroll", handleScroll);
@@ -45,13 +46,13 @@ function App() {
           className="menu-button"
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label="Toggle menu"
+          aria-expanded={menuOpen}
         >
           <span></span>
           <span></span>
         </button>
 
       </header>
-
 
       <main>
 
@@ -98,7 +99,6 @@ function App() {
 
           </div>
 
-
           {/* ================= ANIMATED SPIRAL ================= */}
 
           <div className="hero-spiral" aria-hidden="true">
@@ -118,7 +118,6 @@ function App() {
 
           </div>
 
-
           {/* ================= DEVELOPER CODE CARD ================= */}
 
           <div className="hero-developer-card">
@@ -132,11 +131,9 @@ function App() {
               </span>
 
               <span>developer.js</span>
-
               <span>01</span>
 
             </div>
-
 
             <div className="hero-code">
 
@@ -180,12 +177,9 @@ function App() {
                 <b>10</b> &#125;;
               </span>
 
-              <span className="code-cursor">
-                ▌
-              </span>
+              <span className="code-cursor">▌</span>
 
             </div>
-
 
             <div className="hero-tech-row">
               <span>REACT</span>
@@ -196,22 +190,17 @@ function App() {
 
           </div>
 
-
           <div className="hero-orbit hero-orbit-one"></div>
           <div className="hero-orbit hero-orbit-two"></div>
-
 
           <div className="hero-side-text">
             <span>SCROLL</span>
             <div className="scroll-line"></div>
           </div>
 
-          <div className="hero-number">
-            01
-          </div>
+          <div className="hero-number">01</div>
 
         </section>
-
 
         {/* ================= ABOUT ================= */}
 
@@ -222,14 +211,11 @@ function App() {
             <div></div>
           </div>
 
-
           <div className="about-grid">
 
             <div className="about-title">
 
-              <p className="eyebrow">
-                WHO I AM
-              </p>
+              <p className="eyebrow">WHO I AM</p>
 
               <h2>
                 Building digital
@@ -240,7 +226,6 @@ function App() {
               </h2>
 
             </div>
-
 
             <div className="about-content">
 
@@ -262,7 +247,6 @@ function App() {
                 that look good, feel smooth and provide a great user
                 experience.
               </p>
-
 
               <div className="stats">
 
@@ -289,7 +273,6 @@ function App() {
 
         </section>
 
-
         {/* ================= SKILLS ================= */}
 
         <section id="skills" className="section skills-section">
@@ -299,14 +282,11 @@ function App() {
             <div></div>
           </div>
 
-
           <div className="skills-header">
 
             <div>
 
-              <p className="eyebrow">
-                MY TOOLKIT
-              </p>
+              <p className="eyebrow">MY TOOLKIT</p>
 
               <h2>
                 Technologies I
@@ -316,16 +296,12 @@ function App() {
 
             </div>
 
-
             <p>
               A growing collection of technologies I use to design,
               develop and deploy modern web applications.
             </p>
 
           </div>
-
-
-          {/* ================= SKILLS LIST ================= */}
 
           <div className="skills-list">
 
@@ -367,41 +343,42 @@ function App() {
 
           </div>
 
-
           {/* ================= TECH MARQUEE ================= */}
 
           <div className="tech-marquee">
 
             <div className="marquee-track">
 
-              <span>HTML5</span>
-              <span>CSS3</span>
-              <span>JAVASCRIPT</span>
-              <span>REACT</span>
-              <span>TAILWIND</span>
-              <span>NODE.JS</span>
-              <span>EXPRESS</span>
-              <span>MONGODB</span>
-              <span>MYSQL</span>
-              <span>GIT</span>
-
-              <span>HTML5</span>
-              <span>CSS3</span>
-              <span>JAVASCRIPT</span>
-              <span>REACT</span>
-              <span>TAILWIND</span>
-              <span>NODE.JS</span>
-              <span>EXPRESS</span>
-              <span>MONGODB</span>
-              <span>MYSQL</span>
-              <span>GIT</span>
+              {[
+                "HTML5",
+                "CSS3",
+                "JAVASCRIPT",
+                "REACT",
+                "TAILWIND",
+                "NODE.JS",
+                "EXPRESS",
+                "MONGODB",
+                "MYSQL",
+                "GIT",
+                "HTML5",
+                "CSS3",
+                "JAVASCRIPT",
+                "REACT",
+                "TAILWIND",
+                "NODE.JS",
+                "EXPRESS",
+                "MONGODB",
+                "MYSQL",
+                "GIT",
+              ].map((tech, index) => (
+                <span key={index}>{tech}</span>
+              ))}
 
             </div>
 
           </div>
 
         </section>
-
 
         {/* ================= PROJECTS ================= */}
 
@@ -412,14 +389,11 @@ function App() {
             <div></div>
           </div>
 
-
           <div className="projects-header">
 
             <div>
 
-              <p className="eyebrow">
-                SELECTED WORK
-              </p>
+              <p className="eyebrow">SELECTED WORK</p>
 
               <h2>
                 Things I've
@@ -429,14 +403,13 @@ function App() {
 
             </div>
 
-
             <p>
-              A selection of projects that demonstrate my approach to
-              frontend development, UI design and full-stack applications.
+              A selection of completed and ongoing projects that
+              demonstrate my approach to frontend development,
+              UI design and full-stack applications.
             </p>
 
           </div>
-
 
           <div className="projects-grid">
 
@@ -448,11 +421,11 @@ function App() {
               description="A modern, responsive developer portfolio showcasing my skills, projects and experience with an interactive user interface."
               technologies="React • CSS • JavaScript • Vercel"
               type="WEB"
+              status="Completed"
               image={portfolioImage}
               liveUrl="https://portfolio-bay-sigma-pgl3am8x4h.vercel.app/"
               githubUrl="https://github.com/Dishant001501/portfolio"
             />
-
 
             {/* PROJECT 02 - THE SLOW BREW CAFE */}
 
@@ -461,27 +434,43 @@ function App() {
               title="The Slow Brew Café"
               description="A full-stack café ordering platform with QR-based menu access, dynamic menu management, cart, checkout and an admin dashboard."
               technologies="React • Node.js • Express • MongoDB • Razorpay"
-              type="FEATURED"
+              type="FULL STACK"
+              status="Completed"
               image={slowBrewImage}
               liveUrl="https://the-slow-brew.onrender.com/"
               githubUrl="https://github.com/Dishant001501/The-Slow-Brew"
             />
 
-
-            {/* PROJECT 03 - JOB PORTAL */}
+            {/* PROJECT 03 - BIZZCONNECT */}
 
             <Project
               number="03"
-              title="Job Portal Management System"
-              description="A job portal platform with job seekers, recruiters, job applications and an admin portal."
-              technologies="React • PHP • MySQL • REST API"
-              type="FULL STACK"
+              title="Bizzconnect"
+              description="A startup discovery and business networking platform designed to connect entrepreneurs, businesses and opportunities across India, featuring startup listings, a PR Hub and community-driven problem discovery."
+              technologies="React • Node.js • Express • MongoDB • GSAP"
+              type="INTERNSHIP PROJECT"
+              status="In Progress"
+              previewTitle="bizzconnect."
+              previewSubtitle="India's Startup Ecosystem"
+              liveUrl="https://bizzconnect-seven.vercel.app/"
+            />
+
+            {/* PROJECT 04 - AI POWERED JOB PORTAL */}
+
+            <Project
+              number="04"
+              title="AI-Powered Job Portal"
+              description="An intelligent recruitment platform under development with AI-powered resume analysis, personalized job matching, career assistance and dedicated portals for job seekers and recruiters."
+              technologies="React • Node.js • Express • MongoDB • Gemini AI"
+              type="AI / FULL STACK"
+              status="In Progress"
+              previewTitle="AI Job Portal"
+              previewSubtitle="Intelligent Recruitment Platform"
             />
 
           </div>
 
         </section>
-
 
         {/* ================= CONTACT ================= */}
 
@@ -492,14 +481,11 @@ function App() {
             <div></div>
           </div>
 
-
           <div className="contact-main">
 
             <div className="contact-title">
 
-              <p className="eyebrow">
-                HAVE A PROJECT?
-              </p>
+              <p className="eyebrow">HAVE A PROJECT?</p>
 
               <h2>
                 Let's build
@@ -516,7 +502,6 @@ function App() {
 
             </div>
 
-
             <div className="contact-links">
 
               <a
@@ -528,9 +513,8 @@ function App() {
                 <span>↗</span>
               </a>
 
-
               <a
-                href="https://www.linkedin.com/feed/"
+                href="https://www.linkedin.com/in/dishant-mittha-517b36267/"
                 target="_blank"
                 rel="noreferrer"
                 className="contact-link"
@@ -540,9 +524,8 @@ function App() {
                 <span>↗</span>
               </a>
 
-
               <a
-                href="https://www.instagram.com/"
+                href="https://www.instagram.com/ft.dishant_15/"
                 target="_blank"
                 rel="noreferrer"
                 className="contact-link"
@@ -552,9 +535,8 @@ function App() {
                 <span>↗</span>
               </a>
 
-
               <a
-                href="https://github.com/"
+                href="https://github.com/Dishant001501"
                 target="_blank"
                 rel="noreferrer"
                 className="contact-link"
@@ -568,20 +550,15 @@ function App() {
 
           </div>
 
-
           <footer>
 
             <div className="footer-logo">
               DM<span>.</span>
             </div>
 
-            <p>
-              Designed & built by Dishant Mittha
-            </p>
+            <p>Designed & built by Dishant Mittha</p>
 
-            <a href="#home">
-              Back to top ↑
-            </a>
+            <a href="#home">Back to top ↑</a>
 
           </footer>
 
@@ -602,21 +579,13 @@ function Skill({ number, title, description }) {
 
     <div className="skill-row">
 
-      <span className="skill-number">
-        {number}
-      </span>
+      <span className="skill-number">{number}</span>
 
-      <h3>
-        {title}
-      </h3>
+      <h3>{title}</h3>
 
-      <p>
-        {description}
-      </p>
+      <p>{description}</p>
 
-      <span className="skill-arrow">
-        ↗
-      </span>
+      <span className="skill-arrow">↗</span>
 
     </div>
 
@@ -633,10 +602,15 @@ function Project({
   description,
   technologies,
   type,
+  status = "Completed",
   image,
   liveUrl,
-  githubUrl
+  githubUrl,
+  previewTitle,
+  previewSubtitle
 }) {
+
+  const isInProgress = status === "In Progress";
 
   return (
 
@@ -644,16 +618,20 @@ function Project({
 
       <div className="project-top">
 
-        <span>
-          {number}
-        </span>
+        <span>{number} — {type}</span>
 
-        <span>
-          {type}
+        <span
+          className={`project-status ${
+            isInProgress
+              ? "status-progress"
+              : "status-completed"
+          }`}
+        >
+          <i className="status-dot"></i>
+          {status}
         </span>
 
       </div>
-
 
       <div className="project-image">
 
@@ -663,43 +641,48 @@ function Project({
             src={image}
             alt={`${title} preview`}
             className="project-preview"
+            loading="lazy"
           />
 
         ) : (
 
           <>
+
             <div className="project-image-grid"></div>
 
-            <span className="project-icon">
-              ↗
-            </span>
+            <div className="project-placeholder">
+
+              <span className="placeholder-label">
+                {isInProgress ? "CURRENTLY BUILDING" : "PROJECT"}
+              </span>
+
+              <h4>{previewTitle || title}</h4>
+
+              {previewSubtitle && (
+                <p>{previewSubtitle}</p>
+              )}
+
+            </div>
+
           </>
 
         )}
 
       </div>
 
-
       <div className="project-info">
 
-        <h3>
-          {title}
-        </h3>
+        <h3>{title}</h3>
 
-        <p>
-          {description}
-        </p>
-
+        <p>{description}</p>
 
         <div className="project-bottom">
 
-          <span>
-            {technologies}
-          </span>
+          <span>{technologies}</span>
 
-          {liveUrl && githubUrl ? (
+          <div className="project-links">
 
-            <div className="project-links">
+            {liveUrl && (
 
               <a
                 href={liveUrl}
@@ -710,6 +693,10 @@ function Project({
                 Live Demo ↗
               </a>
 
+            )}
+
+            {githubUrl && (
+
               <a
                 href={githubUrl}
                 target="_blank"
@@ -719,15 +706,19 @@ function Project({
                 GitHub ↗
               </a>
 
-            </div>
+            )}
 
-          ) : (
+            {!liveUrl && (
 
-            <button type="button">
-              View Project ↗
-            </button>
+              <span className="project-coming-soon">
+                {isInProgress
+                  ? "Demo Coming Soon"
+                  : "Demo Unavailable"}
+              </span>
 
-          )}
+            )}
+
+          </div>
 
         </div>
 
@@ -738,6 +729,5 @@ function Project({
   );
 
 }
-
 
 export default App;
