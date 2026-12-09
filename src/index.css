@@ -2327,3 +2327,69 @@ footer a:hover {
     animation: none;
   }
 }
+
+
+/* =========================================
+   FINAL PROJECTS LAYOUT
+========================================= */
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  align-items: stretch;
+}
+
+.project-card,
+.project-card:first-child,
+.project-card:nth-child(3) {
+  grid-column: span 1;
+  height: 100%;
+  min-width: 0;
+}
+
+.project-image,
+.project-card:nth-child(3) .project-image {
+  height: 230px;
+  width: auto;
+  margin: 0 12px;
+}
+
+.project-info h3 {
+  font-size: 23px;
+  min-height: 60px;
+}
+
+.project-card:nth-child(1):hover {
+  border-color: #bd8b60;
+}
+
+.project-card:nth-child(2):hover,
+.project-card:nth-child(3):hover {
+  border-color: #666;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+  .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+  .projects-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .project-image,
+  .project-card:nth-child(3) .project-image {
+    height: 200px;
+  }
+
+  .project-info h3 {
+    min-height: auto;
+  }
+}

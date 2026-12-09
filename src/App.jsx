@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from "react";
 import slowBrewImage from "./assets/image.png";
-import portfolioImage from "./assets/Portfolio.png";
+
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -413,20 +413,9 @@ function App() {
 
           <div className="projects-grid">
 
-            {/* PROJECT 01 - PERSONAL PORTFOLIO */}
+          
 
-            <Project
-              number="01"
-              title="Personal Portfolio Website"
-              description="A modern, responsive developer portfolio showcasing my skills, projects and experience with an interactive user interface."
-              technologies="React • CSS • JavaScript • Vercel"
-              type="WEB"
-              status="Completed"
-              image={portfolioImage}
-              liveUrl="https://portfolio-bay-sigma-pgl3am8x4h.vercel.app/"
-              githubUrl="https://github.com/Dishant001501/portfolio"
-            />
-
+           
             {/* PROJECT 02 - THE SLOW BREW CAFE */}
 
             <Project
