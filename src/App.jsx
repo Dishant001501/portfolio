@@ -413,6 +413,39 @@ function App() {
 
           <div className="projects-grid">
 
+            <article className="project-card" data-gymflow-work="01">
+              <div className="project-top">
+                <span>01 — FULL STACK</span>
+                <span className="project-status status-completed">
+                  <i className="status-dot" /> Completed
+                </span>
+              </div>
+              <div className="project-image">
+                <img
+                  src="/gymflow-overview.webp"
+                  className="project-preview"
+                  alt="GymFlow dashboard showing membership plans, outstanding fees and monthly revenue"
+                  loading="lazy"
+                  style={{ objectFit: "contain", backgroundColor: "#090909" }}
+                />
+              </div>
+              <div className="project-info">
+                <h3>GymFlow</h3>
+                <p>
+                  A gym management dashboard that lets owners register members,
+                  track partial payments and approve renewals. It updates Google
+                  Sheets and sends membership reminders automatically.
+                </p>
+                <div className="project-bottom">
+                  <span>React • Node.js • Google Sheets • Apps Script</span>
+                  <div className="project-links">
+                    <a className="project-link" href="https://gymflowdashboard.vercel.app/" target="_blank" rel="noopener noreferrer" title="GymFlow requires an owner account">Live Demo ↗</a>
+                    <a className="project-link" href="https://github.com/Dishant001501/GymFlow" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                  </div>
+                </div>
+              </div>
+            </article>
+
           
 
            
@@ -432,7 +465,7 @@ function App() {
 
             {/* PROJECT 03 - BIZZCONNECT */}
 
-            <Project
+            <Project image="/bizzconnect-home.jpg"
               number="03"
               title="Bizzconnect"
               description="A startup discovery and business networking platform designed to connect entrepreneurs, businesses and opportunities across India, featuring startup listings, a PR Hub and community-driven problem discovery."
