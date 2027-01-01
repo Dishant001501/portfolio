@@ -38,8 +38,13 @@ function App() {
           <a href="#contact" onClick={closeMenu}>Contact</a>
         </nav>
 
-        <a href="#contact" className="nav-button">
-          Let's Talk
+        <a
+          href={import.meta.env.BASE_URL + "dishant-mittha-resume.pdf"}
+          download="Dishant Mittha - Resume.pdf"
+          className="nav-button nav-resume-download"
+          onClick={closeMenu}
+        >
+          Download Resume <span aria-hidden="true">↓</span>
         </a>
 
         <button
@@ -271,6 +276,21 @@ function App() {
 
           </div>
 
+          {/* ================= RESUME ================= */}
+          <section id="resume" className="resume-panel" aria-labelledby="resume-heading">
+            <div className="resume-copy">
+              <h3 id="resume-heading">Resume</h3>
+              <p>Dishant Mittha · PDF</p>
+            </div>
+            <a
+              href={import.meta.env.BASE_URL + "dishant-mittha-resume.pdf"}
+              download="Dishant Mittha - Resume.pdf"
+              className="resume-download"
+            >
+              Download Resume <span aria-hidden="true">↓</span>
+            </a>
+          </section>
+
         </section>
 
         {/* ================= SKILLS ================= */}
@@ -475,6 +495,7 @@ function App() {
               previewTitle="bizzconnect."
               previewSubtitle="India's Startup Ecosystem"
               liveUrl="https://bizzconnect-seven.vercel.app/"
+              githubUrl="https://github.com/Dishant001501/BizzConnect"
             />
 
             {/* PROJECT 04 - AI POWERED JOB PORTAL */}
@@ -486,8 +507,9 @@ function App() {
               technologies="React • Node.js • Express • MongoDB • Gemini AI"
               type="AI / FULL STACK"
               status="In Progress"
-              previewTitle="AI Job Portal"
-              previewSubtitle="Intelligent Recruitment Platform"
+              image={import.meta.env.BASE_URL + "stay-tuned.webp"}
+              imageAlt="Stay Tuned"
+              imageFit="cover"
             />
 
           </div>
@@ -560,11 +582,11 @@ function App() {
               <a
                 href="https://github.com/Dishant001501"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="contact-link"
               >
                 <span>GitHub</span>
-                <strong>View my code</strong>
+                <strong>@Dishant001501</strong>
                 <span>↗</span>
               </a>
 
@@ -626,6 +648,8 @@ function Project({
   type,
   status = "Completed",
   image,
+  imageAlt,
+  imageFit = "contain",
   liveUrl,
   githubUrl,
   previewTitle,
@@ -661,8 +685,8 @@ function Project({
 
           <img
             src={image}
-            alt={`${title} preview`}
-            className="project-preview"
+            alt={imageAlt || `${title} preview`}
+            className={imageFit === "cover" ? "project-preview project-preview--cover" : "project-preview"}
             loading="lazy"
           />
 
